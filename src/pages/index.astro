@@ -1,0 +1,241 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/lora';
+import 'lenis/dist/lenis.css';
+import '../styles/landing.css';
+import wordmarkOutline from '../assets/marca-escena.svg?raw';
+import wordmarkAsset from '../assets/marca-escena.svg?url';
+
+const wordmarkImage = `${wordmarkAsset}#wordmark`;
+const heroBuilding = '/media/utp-fachada.webp';
+const demo = 'https://finaltic-demo-7s4z4ar42mofi.azurewebsites.net';
+const repo = 'https://github.com/iLioh/FINAL_TIC';
+const published = demo + '/historial/045d04cd-d636-405b-98ab-ad63b942e1c7';
+const destinations = {
+  calendar: demo + '/',
+  labs: demo + '/laboratorios',
+  history: demo + '/historial',
+  architecture: repo + '/blob/main/ARQUITECTURA.md',
+  pipeline: repo + '/actions/runs/47736053105',
+};
+const views = [
+  { name: 'Calendario', href: destinations.calendar },
+  { name: 'Laboratorios', href: destinations.labs },
+  { name: 'Historial', href: destinations.history },
+];
+const steps = [
+  { title: 'Registra el cambio.', description: 'Describe un mantenimiento, un equipo requerido o un nuevo bloque en lenguaje natural.' },
+  { title: 'Entiende el impacto.', description: 'Revisa la interpretación y detecta qué reservas entran en conflicto antes de cambiar el horario.' },
+  { title: 'Publica con confianza.', description: 'Aplica una alternativa viable y conserva el historial de la decisión.' },
+];
+const cases = [
+  { id: 'vigente', name: 'Horario vigente', title: 'Redes tiene su laboratorio reservado.', description: 'LAB-03 es el único laboratorio del periodo con router. Redes ocupa el viernes por la mañana e IoT el jueves.', slots: ['Libre', 'IoT', 'Redes'] },
+  { id: 'conflicto', name: 'Conflicto detectado', title: 'El cierre del viernes deja a Redes sin aula.', description: 'Si el mantenimiento se programa el viernes, Redes pierde su único bloque compatible.', slots: ['Libre', 'IoT', 'Conflicto'] },
+  { id: 'correccion', name: 'Alternativa verificada', title: 'El miércoles permite conservar todas las reservas.', description: 'Trasladar el mantenimiento a un bloque libre evita mover Redes o IoT. El revisor puede publicar la corrección.', slots: ['Mantenimiento', 'IoT', 'Redes'] },
+];
+const features = [
+  { title: 'Planifica', text: 'Consulta tu horario por mes, semana o día. Encuentra las reservas filtrando por laboratorio y turno.', image: '/media/laboratorio.webp', href: destinations.calendar },
+  { title: 'Valida', text: 'Comprueba aforo, equipos y bloques antes de que un ajuste alcance a estudiantes y docentes.', image: '/media/infraestructura.webp', href: '#caso' },
+  { title: 'Publica', text: 'Selecciona una corrección viable y deja publicada una versión que tu equipo pueda consultar.', image: '/media/equipo.webp', href: destinations.history },
+];
+const spaces = [
+  { title: 'Calendario de reservas', text: 'Consulta el horario vigente y sus inhabilitaciones.', image: '/media/laboratorio.webp', href: destinations.calendar },
+  { title: 'Catálogo de laboratorios', text: 'Revisa aforos, equipos y prácticas por periodo.', image: '/media/infraestructura.webp', href: destinations.labs },
+  { title: 'Historial de versiones', text: 'Sigue la regla, la comprobación y la publicación.', image: '/media/equipo.webp', href: destinations.history },
+];
+const resources = [
+  { label: 'Caso de uso', title: 'Cómo resolvimos el conflicto de Redes', text: 'El cierre del viernes pasó al miércoles y conservó todas las reservas del periodo de prueba.', image: '/media/laboratorio.webp', href: published },
+  { label: 'Arquitectura', title: 'De una regla escrita a un horario viable', text: 'De Azure OpenAI al worker de Prefect que comprueba el escenario y guarda el resultado en PostgreSQL.', image: '/media/infraestructura.webp', href: destinations.architecture },
+  { label: 'CI/CD', title: 'Así se publica LABRULES en Azure', text: 'Consulta las pruebas del repositorio, la imagen Docker y el despliegue del portal.', image: '/media/campus.webp', href: destinations.pipeline },
+];
+const strip = ['/media/equipo.webp', '/media/laboratorio.webp', '/media/infraestructura.webp', '/media/campus.webp'];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Gestiona reservas de laboratorios universitarios, anticipa conflictos y publica horarios verificados." />
+    <meta name="theme-color" content="#f7f7f7" />
+    <link rel="preload" as="image" href="/media/referencia/cielo.webp" />
+    <link rel="preload" as="image" href={heroBuilding} />
+    <title>LABRULES — Reserva sin conflictos</title>
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.location.hash) {
+        document.documentElement.classList.add('prepare-entry');
+        window.setTimeout(() => document.documentElement.classList.remove('prepare-entry'), 1600);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="#inicio" aria-label="LABRULES, inicio"><img src={wordmarkImage} alt="" width="1019" height="161" /></a>
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <a href={destinations.calendar}>Reservas</a>
+          <a href={destinations.labs}>Laboratorios</a>
+          <a href="#roles">Equipo</a>
+          <details class="nav-group"><summary>Operación <span aria-hidden="true">⌄</span></summary><div>{views.map((item) => <a href={item.href}>{item.name}</a>)}</div></details>
+          <details class="nav-group"><summary>Recursos <span aria-hidden="true">⌄</span></summary><div><a href="#recursos">Guías y evidencia</a><a href={destinations.architecture}>Arquitectura</a></div></details>
+          <a href="#producto">Nosotros</a>
+        </nav>
+        <a class="pill header-cta" href={demo}>Ingresar</a>
+        <details class="mobile-nav">
+          <summary>Menú <span aria-hidden="true">+</span></summary>
+          <nav aria-label="Navegación móvil">{views.map((item) => <a href={item.href}>{item.name}</a>)}<a href="#caso">Caso real</a><a href="#recursos">Recursos</a><a href={demo}>Ingresar ↗</a></nav>
+        </details>
+      </div>
+    </header>
+    <main id="contenido">
+      <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero-scene>
+        <div class="hero-stage">
+          <div class="hero-sky" aria-hidden="true"></div>
+          <div class="hero-building hero-building-main"><img src={heroBuilding} alt="Recreación frontal de la fachada de la Universidad Tecnológica del Perú" fetchpriority="high" /></div>
+          <div class="hero-composite" aria-hidden="true">
+            <div class="hero-composite-mask"><div class="hero-building"><img src={heroBuilding} alt="" /></div></div>
+          </div>
+          <div class="hero-cloud cloud-left" aria-hidden="true"><img src="/media/referencia/nube.webp" alt="" /></div>
+          <div class="hero-cloud cloud-right" aria-hidden="true"><img src="/media/referencia/nube.webp" alt="" /></div>
+          <div class="brand-scene" aria-hidden="true" set:html={wordmarkOutline}></div>
+          <div class="hero-smoke" aria-hidden="true"></div>
+          <div class="shell hero-copy">
+            <h1 id="hero-title" aria-label="Reserva sin conflictos">
+              {['Reserva', 'sin', 'conflictos'].map((word) => <span class="hero-word" aria-hidden="true"><span data-hero-word>{word}</span></span>)}
+            </h1>
+            <p data-hero-support>Horarios verificados. Equipos disponibles. <span>Una operación que avanza.</span></p>
+            <a class="pill" href={demo} data-hero-action>Probar LABRULES <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-overlap" aria-hidden="true"></div>
+      </section>
+
+      <section class="why section" id="producto" aria-labelledby="intro-title">
+        <div class="shell">
+          <div class="split why-copy">
+            <h2 class="section-label" id="intro-title">Por qué LABRULES</h2>
+            <p class="statement" data-ink>Tu horario cambia. Anticipa el impacto antes de mover una práctica. <span>LABRULES conecta las reglas, los equipos y las reservas para que tu equipo pueda decidir con claridad.</span></p>
+          </div>
+          <figure class="editorial-film" data-reveal>
+            <video src="/media/referencia/montaje.mp4" poster="/media/campus.webp" muted loop playsinline preload="none" aria-label="Montaje arquitectónico del referente"></video>
+            <button type="button" class="pill white video-toggle" hidden>Reproducir vídeo</button>
+          </figure>
+        </div>
+      </section>
+
+      <section class="manifesto shell" aria-labelledby="manifesto-title">
+        <h2 id="manifesto-title" class="section-title" data-ink>Coordinar es más que <span>reservar un aula.</span></h2>
+        <div class="chevrons" aria-hidden="true">
+          {strip.map((image) => <div><img src={image} alt="" loading="lazy" /></div>)}
+        </div>
+        <p data-ink>Los equipos, el aforo y el turno también cuentan. <span>Comprueba cada condición antes de publicar.</span></p>
+      </section>
+
+      <section class="section shell split process" aria-labelledby="process-title">
+        <div data-reveal><h2 id="process-title" class="section-title">Reservas,<br /><span>reorganizadas.</span></h2><a class="pill" href="#caso">Explorar el caso <span aria-hidden="true">→</span></a></div>
+        <div><p class="section-label">Cómo funciona</p><ol>{steps.map((step) => <li data-reveal><p><strong>{step.title}</strong> <span>{step.description}</span></p></li>)}</ol></div>
+      </section>
+
+      <section class="section shell split roles" id="roles" aria-labelledby="roles-title">
+        <div><p class="section-label">Para tu equipo</p><img class="roles-small" data-reveal src="/media/infraestructura.webp" alt="Equipos de red en el laboratorio" loading="lazy" /></div>
+        <div><h2 id="roles-title" class="section-title" data-ink>Delega las tareas. <span>Conserva el control.</span></h2><img data-reveal src="/media/equipo.webp" alt="Coordinadores revisando un horario" loading="lazy" /><p data-ink>El editor propone el cambio. El revisor valida el resultado y decide qué publicar. <span>Cada decisión queda disponible en el historial.</span></p><a class="pill" href={destinations.history}>Consultar historial <span aria-hidden="true">→</span></a></div>
+      </section>
+
+      <section class="proof section" id="caso" aria-labelledby="case-title">
+        <div class="shell">
+          <h2 id="case-title" class="section-title" data-ink>Un cambio real. <span>Dos alternativas.</span></h2>
+          <div class="proof-grid">
+            <img data-reveal="wipe-right" src="/media/laboratorio.webp" alt="Estaciones de un laboratorio universitario" loading="lazy" />
+            <div class="case" data-reveal>
+              <div class="case-tabs" role="tablist" aria-label="Caso de Redes">{cases.map((stage, index) => <button type="button" role="tab" id={`tab-${stage.id}`} aria-controls={`panel-${stage.id}`} aria-label={stage.name} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>{index + 1}</button>)}</div>
+              {cases.map((stage) => <div class="case-panel" role="tabpanel" id={`panel-${stage.id}`} aria-labelledby={`tab-${stage.id}`}>
+                <h3>{stage.title}</h3><p>{stage.description}</p>
+                <table aria-label={stage.name}><thead><tr><th scope="col">Miércoles</th><th scope="col">Jueves</th><th scope="col">Viernes</th></tr></thead><tbody><tr>{stage.slots.map((slot) => <td>{slot}</td>)}</tr></tbody></table>
+              </div>)}
+              <a class="pill outlined" href={published}>Ver versión publicada <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dark" id="funciones" aria-labelledby="feature-title">
+        <div class="shell split section"><p class="section-label">Funciones</p><h2 id="feature-title" class="section-title" data-ink>Todo lo que necesitas <br /><span>para coordinar.</span></h2></div>
+        <div class="service-list">
+          {features.map((item, index) => <a class="service" href={item.href}>
+            <img src={item.image} alt="" loading="lazy" />
+            <div class="shell split service-inner"><div class="service-copy" data-reveal><span class="point" aria-hidden="true">{index + 1}</span><p>{item.text}</p></div><div class="service-title" data-reveal><span>{item.title}</span><span aria-hidden="true">⟶</span></div></div>
+          </a>)}
+        </div>
+        <div class="shell section dark-end"><p data-ink>Un solo lugar para consultar el horario, revisar una propuesta y publicar el siguiente cambio.</p><a class="pill outlined" href={demo}>Abrir LABRULES <span aria-hidden="true">→</span></a></div>
+        <div class="shell section spaces">
+          <div class="split"><h2 class="section-title" data-ink>Más allá de<br /><span>una reserva.</span></h2><div><p data-ink>Consulta la información que tu equipo necesita para coordinar un periodo completo.</p><a class="pill white" href={destinations.calendar}>Ver operación <span aria-hidden="true">→</span></a></div></div>
+          <div class="space-grid">{spaces.map((item) => <a class="space-card" data-reveal href={item.href}><img src={item.image} alt="" loading="lazy" /><div><h3>{item.title}</h3><p>{item.text}</p><span class="pill outlined">Conocer más <span aria-hidden="true">→</span></span></div></a>)}</div>
+        </div>
+      </section>
+
+      <section class="resources section" id="recursos" aria-labelledby="resources-title">
+        <div class="shell">
+          <div class="split resource-heading"><h2 id="resources-title" class="section-title" data-ink>Guías y<br /><span>recursos.</span></h2><div><p>Explora el caso de Redes, la arquitectura y las pruebas del proyecto.</p><a class="pill" href={repo}>Ver repositorio <span aria-hidden="true">→</span></a></div></div>
+          <div class="resource-list">{resources.map((item) => <article class="split resource-row"><div><p class="section-label">{item.label}</p><h3>{item.title}</h3><p>{item.text}</p><a class="pill outlined" href={item.href}>Leer más <span class="sr-only">sobre {item.title}</span><span aria-hidden="true">→</span></a></div><a href={item.href} aria-label={item.title}><img data-reveal="wipe-left" src={item.image} alt="" loading="lazy" /></a></article>)}</div>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <img src="/media/equipo.webp" alt="" loading="lazy" />
+        <div class="shell"><h2 id="closing-title" class="section-title" data-reveal="wipe-right">Tu próximo horario empieza aquí.</h2><a class="pill white" href={demo} data-reveal>Empezar con LABRULES <span aria-hidden="true">→</span></a></div>
+      </section>
+
+      <section class="shell quick-links" aria-labelledby="quick-title">
+        <h2 id="quick-title">Explora LABRULES</h2>
+        <div><strong>Operación</strong>{views.map((item) => <a href={item.href}>{item.name}</a>)}</div>
+        <div><strong>Producto</strong><a href="#producto">Por qué LABRULES</a><a href="#caso">Caso de Redes</a><a href="#roles">Para tu equipo</a></div>
+        <div><strong>Proyecto</strong><a href={repo}>Repositorio</a><a href={destinations.architecture}>Arquitectura</a><a href={destinations.pipeline}>Despliegue</a></div>
+      </section>
+    </main>
+    <footer class="footer dark">
+      <div class="shell">
+        <div class="footer-links"><div><p>LABRULES para la operación académica</p><a href={demo}>Abrir aplicación <span aria-hidden="true">→</span></a></div><nav aria-label="Enlaces de pie de página"><a href="#producto">Producto</a><a href="#funciones">Funciones</a><a href="#recursos">Recursos</a></nav><div><a href={repo}>GitHub</a><a href="#inicio">Volver arriba ↑</a></div></div>
+        <div class="footer-mark wordmark" data-reveal aria-hidden="true"><img src={wordmarkImage} alt="" width="1019" height="161" loading="lazy" /></div>
+        <div class="footer-bottom"><span>FINAL‑TIC · LABRULES</span><a href={demo}>Acceder a la demo</a></div>
+      </div>
+    </footer>
+
+    <script>
+      import { initMotion } from '../scripts/motion';
+
+      const scenario = document.querySelector('.case');
+      const tabs = [...document.querySelectorAll<HTMLButtonElement>('.case-tabs button')];
+      const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
+
+      function selectScenario(index: number, focus = false) {
+        tabs.forEach((tab, position) => {
+          const selected = position === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          const panel = panels[position];
+          if (panel) panel.hidden = !selected;
+        });
+        if (focus) tabs[index]?.focus();
+      }
+
+      scenario?.classList.add('is-ready');
+      selectScenario(0);
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectScenario(index));
+        tab.addEventListener('keydown', (event) => {
+          const positions: Record<string, number> = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 };
+          const next = positions[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          selectScenario(next, true);
+        });
+      });
+
+      document.querySelectorAll<HTMLAnchorElement>('.site-header nav a').forEach((link) => {
+        link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
+      });
+      initMotion();
+    </script>
+  </body>
+</html>
